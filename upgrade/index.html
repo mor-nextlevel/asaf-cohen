@@ -21,6 +21,16 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1414882050303278');
 fbq('track','PageView');
+/* ?preview shows the page without counting a sale. A reload within 12 hours is not a second sale.
+   The amount comes from ?value= when the checkout sends it, otherwise the course price, 297. */
+(function(){
+  var q=new URLSearchParams(location.search),KEY="spacho_purchase_at",now=Date.now(),last=0;
+  if(q.has("preview"))return;
+  try{last=+localStorage.getItem(KEY)||0;}catch(e){}
+  if(now-last<12*36e5)return;
+  try{localStorage.setItem(KEY,String(now));}catch(e){}
+  fbq('track','Purchase',{value:parseFloat(q.get("value"))||297,currency:'ILS'});
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1414882050303278&ev=PageView&noscript=1"></noscript>
 </head>
@@ -28,190 +38,81 @@ fbq('track','PageView');
 <div id="spot"></div>
 <main>
 
-<!-- ============ 0 · CONFIRMATION: what just happened ============ -->
+<!-- ============ 0 · DROP 21 IS ON ITS WAY ============ -->
 <div class="okbar" role="status">
   <div class="wrap okbar__in">
     <span class="okbar__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-    <p><b>התשלום עבר. אתה בפנים ב-<bdi class="lat">DROP 21</bdi> 🎧</b><br>תוך 60 שניות מגיע אליך מייל עם הגישה.</p>
+    <p><b>סחטיין, התכנית <bdi class="lat">Drop21</bdi> בדרך אליך למייל</b><br>(לפעמים זה מגיע לספאם ומכירות)<br>היא תגיע בדקות הקרובות…</p>
   </div>
 </div>
 
-<!-- ============ 1 · HEADLINE ============ -->
-<section class="ahero ahero--up" id="s-hero">
+<section class="ahero" id="s-hero">
   <div class="hero__grid"></div><div class="hero__beam"></div>
+  <div class="wrap ahero__top">
+    <div class="seen">
+      <div class="marquee"><div class="marquee__track" id="seenTrack">
+        <img class="sq" src="/assets/logos/burningman-m.webp" alt="Burning Man" width="129" height="240">
+        <img class="sq" src="/assets/logos/pacha-m.webp" alt="Pacha" width="244" height="240">
+        <img class="wide" src="/assets/logos/flydance-m.webp" alt="Fly-Dance" width="638" height="240">
+        <img class="sq" src="/assets/logos/tomorrowland-w-m.webp" alt="Tomorrowland" width="211" height="240">
+        <img src="/assets/logos/coachella-m.webp" alt="Coachella" width="503" height="240">
+        <img src="/assets/logos/ultra-w-m.webp" alt="Ultra" width="296" height="240">
+        <img src="/assets/logos/edc-m.webp" alt="EDC" width="413" height="240">
+        <img class="sq" src="/assets/logos/maccabi-m.webp" alt="Maccabi House" width="190" height="240">
+      </div></div>
+    </div>
+  </div>
   <picture class="ahero__bg">
     <source media="(min-width:900px)" srcset="/artist/img/hero-wide.webp" width="1800" height="1286">
     <img src="/artist/img/hero-m.webp" alt="אסף כהן" width="900" height="1134" fetchpriority="high">
   </picture>
   <div class="wrap ahero__in">
     <div class="ahero__copy">
-      <p class="up__stop">רגע, לפני שאתה פותח את המייל…</p>
-      <h1 class="ahero__lead up__h"><bdi class="lat">DROP 21</bdi> ייתן לך טראק ראשון.<br><span class="ahero__hl">כדי שמפיקי מסיבות יבחרו דווקא בך,</span> צריך עוד צעד אחד.</h1>
-      <span class="up__down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 2 · THE BRIDGE ============ -->
-<section class="sec sec--plum bridge bg-streaks" id="s-bridge">
-  <div class="wrap">
-    <div class="bridge__txt">
-      <p class="reveal">כל הכבוד על הצעד הזה.</p>
-      <p class="reveal">בעוד 21 יום יהיה לך טראק ראשון משלך,<br>מהמחשב בבית.</p>
-      <p class="reveal">וזה רגע גדול.</p>
-      <p class="reveal">אבל אני רוצה להיות כן איתך.</p>
-      <p class="bridge__big reveal">טראק אחד עוד לא הופך אותך לאומן.</p>
-      <p class="reveal">מפיקי מסיבות ומארגני ליינים<br>מחפשים מישהו שמביא משהו חדש לסצנה.</p>
-      <p class="reveal">לא פעם אחת. שוב ושוב.</p>
-      <p class="bridge__mid reveal">ופה מגיע החלק הקשה באמת:</p>
-      <ul class="bridge__hard">
-        <li class="reveal">לקחת רעיון שלא נגמר, ולסיים אותו.</li>
-        <li class="reveal" data-d="1">להגיע לסאונד שאתה אוהב לנגן בווליום מלא.</li>
-        <li class="reveal" data-d="2">ולעשות את זה באופן עקבי, טראק אחרי טראק.</li>
+      <p class="up__tell">תשמע…</p>
+      <p class="ahero__kicker">בשנים האחרונות הכשרתי מעל 200 מפיקים בישראל,<br>אחד מהם חתם ב-<bdi class="lat">Maccabi-House</bdi><br>אם אתה רוצה לקחת את ההפקה לשלב הבא מעבר לתכנית <bdi class="lat">Drop21</bdi>, זה בשבילך 👇</p>
+      <p class="ahero__name">מדיג׳יי לאומן</p>
+      <h1 class="ahero__lead">איך לגרום למפיקים לשים לב אליך ולהפוך מדיג׳יי שמנגן טראקים של אחרים <span class="ahero__hl">לאומן שמייצר מוזיקה מקורית</span> ומתחיל להתברג לתוך הפקות מסיבות וליינים</h1>
+      <p class="up__prog">תכנית ליווי קבוצתית אינטימית של 12 מפגשים ב-<bdi class="lat">LIVE</bdi> עם עד 6 משתתפים<br>שתיקח אותך ל-<bdi class="lat">NEXT LEVEL</bdi> של דיג׳ייז שעושים מוזיקה אלקטרונית.</p>
+      <ul class="skills">
+        <li>פיצוח רעיון מקורי</li><li>אריינג'מנט לרחבות</li><li>סאונד דיזיין</li><li>מיקס ומאסטרינג</li><li>שחרור וחתימה בלייבלים</li>
       </ul>
-      <p class="reveal">את זה קשה ללמוד לבד מול המסך.</p>
-      <p class="bridge__mid reveal">בדיוק בגלל זה בניתי את…</p>
+      <p class="ahero__edge">וככה להשיג את היתרון האומנותי הכי משמעותי,<br>בולט ולא הוגן מול כל דיג'יי אחר בסצנה…</p>
     </div>
   </div>
 </section>
 
-<section class="sec program bg-rings" id="s-program">
+<section class="sec sec--plum want bg-streaks" id="s-want">
   <div class="wrap">
-    <h2 class="program__name reveal">מדיג׳יי לאומן</h2>
-    <p class="program__lead reveal" data-d="1">תכנית ליווי קבוצתית אינטימית של 12 מפגשים ב-<bdi class="lat">LIVE</bdi> עם עד 6 משתתפים<br>שתיקח אותך ל-<bdi class="lat">NEXT LEVEL</bdi> של דיג׳ייז שעושים מוזיקה אלקטרונית.</p>
-    <div class="studio" data-bleed>
-      <figure class="studio__wide reveal"><img src="/artist/img/class-group.webp" alt="" width="1290" height="728" loading="lazy"><span class="live" aria-hidden="true"><i></i><bdi>LIVE</bdi></span></figure>
-      <figure class="studio__tall reveal" data-d="1"><img src="/artist/img/studio-duo.webp" alt="" width="1000" height="1250"></figure>
-    </div>
-    <div class="nums nums--2">
-      <div class="nb reveal"><span class="nb__v">12</span><span class="nb__t">מפגשים ב-<bdi class="lat">LIVE</bdi></span></div>
-      <div class="nb reveal" data-d="1"><span class="nb__v"><small>עד</small> 6</span><span class="nb__t">משתתפים</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--plum inside bg-grid" id="s-inside">
-  <div class="wrap">
-    <h2 class="reveal">מה הולך להיות בליווי:</h2>
-    <div class="daw reveal">
-      <div class="daw__bar" aria-hidden="true">
-        <span class="daw__dots"><i></i><i></i><i></i></span>
-        <span class="daw__tr"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg><svg class="rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></span>
-      </div>
-      <div class="daw__ruler" aria-hidden="true"><span></span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="daw__lanes">
-      <div class="lane" style="--k:0;--c:#38d6ff"><p class="lane__name"><i class="lane__dot"></i><span>לומדים את האבלטון עם בסיס חזק</span></p><div class="lane__time"><i class="clip" style="grid-column:1/17;--j:0"></i></div></div>
-      <div class="lane" style="--k:1;--c:#7ae6ff"><p class="lane__name"><i class="lane__dot"></i><span>השיטה של איך אני מפיק היום שיטת <bdi class="lat">Master Loop</bdi></span></p><div class="lane__time"><i class="clip" style="grid-column:3/5;--j:0"></i><i class="clip" style="grid-column:5/7;--j:1"></i><i class="clip" style="grid-column:7/9;--j:2"></i><i class="clip" style="grid-column:9/11;--j:3"></i><i class="clip" style="grid-column:11/13;--j:4"></i><i class="clip" style="grid-column:13/15;--j:5"></i><i class="clip" style="grid-column:15/17;--j:6"></i></div></div>
-      <div class="lane" style="--k:2;--c:#ffb340"><p class="lane__name"><i class="lane__dot"></i><span>קיק וגרוב</span></p><div class="lane__time"><i class="clip" style="grid-column:5/9;--j:0"></i><i class="clip" style="grid-column:9/13;--j:1"></i><i class="clip" style="grid-column:13/17;--j:2"></i></div></div>
-      <div class="lane" style="--k:3;--c:#a9eeff"><p class="lane__name"><i class="lane__dot"></i><span>ווקאלים</span></p><div class="lane__time"><i class="clip" style="grid-column:7/11;--j:0"></i><i class="clip" style="grid-column:12/17;--j:1"></i></div></div>
-      <div class="lane" style="--k:4;--c:#ff9a4d"><p class="lane__name"><i class="lane__dot"></i><span>הוספת בס</span></p><div class="lane__time"><i class="clip" style="grid-column:9/13;--j:0"></i><i class="clip" style="grid-column:13/17;--j:1"></i></div></div>
-      <div class="lane" style="--k:5;--c:#ffc08a"><p class="lane__name"><i class="lane__dot"></i><span>מבנה ופיתוח של פרוייקט</span></p><div class="lane__time"><i class="clip" style="grid-column:11/13;--j:0"></i><i class="clip" style="grid-column:13/15;--j:1"></i><i class="clip" style="grid-column:15/17;--j:2"></i></div></div>
-      <div class="lane" style="--k:6;--c:#38d6ff"><p class="lane__name"><i class="lane__dot"></i><span>מיקס מאסטרינג</span></p><div class="lane__time"><i class="clip" style="grid-column:13/17;--j:0"></i></div></div>
-      <div class="lane lane--out" style="--k:7;--c:#ff7a1a"><p class="lane__name"><i class="lane__dot"></i><span>הפצה</span></p><div class="lane__time"><i class="clip" style="grid-column:15/17;--j:0"></i></div></div>
-        <span class="daw__head" aria-hidden="true"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 5 · THE LINK + PRICE ============ -->
-<section class="sec offer bg-dots" id="s-offer">
-  <div class="wrap">
+    <h2 class="want__h reveal">אם אתה רוצה להפוך מדיג׳יי לאומן</h2>
+    <ol class="tracks">
+      <li class="trk reveal"><img class="trk__art" src="/artist/img/desk.webp" alt="" width="900" height="1200" loading="lazy"><p>לדעת ליצור מוזיקה מקורית שלך,</p><span class="trk__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+      <li class="trk reveal" data-d="1"><img class="trk__art" src="/artist/img/party.webp" alt="" width="900" height="1200" loading="lazy" style="object-position:60% 40%"><p>לראות את הקהל שלך רוקד לטראק שאתה יצרת,</p><span class="trk__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+      <li class="trk reveal" data-d="2"><img class="trk__art" src="/artist/img/artist-play.webp" alt="" width="900" height="600" loading="lazy" style="object-position:50% 35%"><p>שאומנים שאתה אוהב ינגנו את המוזיקה שלך</p><span class="trk__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+      <li class="trk reveal" data-d="3"><img class="trk__art" src="/artist/img/release.webp" alt="" width="640" height="640" loading="lazy"><p>ולבדל את עצמך ולהיות ייחודי מול מאות דיג׳יים שנראים ונשמעים אותו הדבר,</p><span class="trk__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+    </ol>
     <div class="chance reveal">
-      <p><bdi class="lat">DROP 21</bdi> נותן לך את הטראק הראשון.<br>מדיג׳יי לאומן לוקח אותך משם לאומן שמסיים רעיונות באופן עקבי, עם סאונד שהוא אוהב.</p>
-    </div>
-    <div class="pricecard upprice reveal">
-      <p class="upprice__why">רק בגלל שנכנסת עכשיו ל-<bdi class="lat">DROP 21</bdi></p>
-      <p class="upprice__lbl">המחיר שלך</p>
-      <span class="todo">[להשלים: המחיר לרוכשי <bdi class="lat">DROP 21</bdi>]</span>
-      <a class="btn btn--pulse" href="#s-go">כן, אני רוצה להפוך לאומן</a>
-      <a class="nothx" href="/thanks">לא תודה, טראק אחד מספיק לי</a>
+      <p>יש לך הזדמנות חד פעמית לרכב על הניסיון שלי<br>ולהיכנס להכשרה אינטימית שתראה לך<br>איך ליצור מוזיקה אלקטרונית מקורית.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 6 · HOW IT WORKS + PRICE AGAIN + FORM ============ -->
-<section class="sec sec--plum apply bg-grid" id="s-go">
+<!-- ============ 3 · SIX SEATS, AND WHAT YOU DO ============ -->
+<section class="sec apply bg-dots" id="s-apply">
   <div class="wrap">
-    <h2 class="reveal center">איך זה עובד?</h2>
-    <p class="lead center reveal" data-d="1">בגלל שבתכנית יש רק 6 מקומות,<br>אני עורך ראיון עם כל אחד שרוצה להתקבל.</p>
+    <p class="lead center up__seats reveal">בגלל שלתכנית הזאת יש רק 6 מקומות בלבד,<br>אני עורך ראיון עם כל אחד שרוצה להתקבל.</p>
     <div class="seats reveal" aria-hidden="true"><span class="seat" style="--k:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13.5" width="4.2" height="7" rx="1.6"/><rect x="16.8" y="13.5" width="4.2" height="7" rx="1.6"/></svg></span><span class="seat" style="--k:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13.5" width="4.2" height="7" rx="1.6"/><rect x="16.8" y="13.5" width="4.2" height="7" rx="1.6"/></svg></span><span class="seat" style="--k:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13.5" width="4.2" height="7" rx="1.6"/><rect x="16.8" y="13.5" width="4.2" height="7" rx="1.6"/></svg></span><span class="seat" style="--k:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13.5" width="4.2" height="7" rx="1.6"/><rect x="16.8" y="13.5" width="4.2" height="7" rx="1.6"/></svg></span><span class="seat" style="--k:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13.5" width="4.2" height="7" rx="1.6"/><rect x="16.8" y="13.5" width="4.2" height="7" rx="1.6"/></svg></span><span class="seat" style="--k:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13.5" width="4.2" height="7" rx="1.6"/><rect x="16.8" y="13.5" width="4.2" height="7" rx="1.6"/></svg></span></div>
-    <div class="path">
+    <p class="up__zoom reveal">אם אתה רוצה לעלות לשיחת <bdi class="lat">Zoom</bdi> איתי<br>של 20 דקות ולשמוע יותר פרטים על תכנית הליווי</p>
+    <p class="up__do reveal">זה מה שאתה עושה 👇</p>
+    <div class="path path--2">
+      <p class="path__lead reveal">הדרך להתקדם היא</p>
       <ol>
-        <li class="reveal"><span class="path__ic"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><p>ממלאים שם, מייל וטלפון,</p></li>
-        <li class="reveal" data-d="1"><span class="path__ic"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.6 2.6 0 115 .9c-.8.5-2.5 1.2-2.5 2.9"/><circle cx="12" cy="16.6" r=".6"/><circle cx="12" cy="12" r="9"/></svg></span><p>עונים על שאלון קצר,</p></li>
-        <li class="reveal" data-d="2"><span class="path__ic path__ic--hot"><svg viewBox="0 0 24 24"><path d="M5 4.5h3.2l1.6 4-2 1.3a10.5 10.5 0 006.4 6.4l1.3-2 4 1.6V19a1.6 1.6 0 01-1.7 1.6A15.5 15.5 0 013.4 6.2 1.6 1.6 0 015 4.5z"/></svg></span><p>ואחריו קובעים שיחה קצרה של כמה דקות<br>שבה אני שואל אותך כמה שאלות<br>ומספר לך על כל המעטפת.</p></li>
+        <li class="reveal"><span class="path__ic"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.6 2.6 0 115 .9c-.8.5-2.5 1.2-2.5 2.9"/><circle cx="12" cy="16.6" r=".6"/><circle cx="12" cy="12" r="9"/></svg></span><p>למלא את השאלון,</p></li>
+        <li class="reveal" data-d="1"><span class="path__ic path__ic--hot"><svg viewBox="0 0 24 24"><path d="M5 4.5h3.2l1.6 4-2 1.3a10.5 10.5 0 006.4 6.4l1.3-2 4 1.6V19a1.6 1.6 0 01-1.7 1.6A15.5 15.5 0 013.4 6.2 1.6 1.6 0 015 4.5z"/></svg></span><p>ואחריו אנחנו קובעים שיחה קצרה של כמה דקות<br>ששם אני אשאל אותך כמה שאלות<br>ואספר לך על כל המעטפת.</p></li>
       </ol>
     </div>
-    <div class="pricecard applycard reveal">
+    <div class="pricecard applycard upcard reveal">
       <figure class="applycard__me"><img src="/assets/a/asaf-face.webp" alt="אסף כהן" width="360" height="360" loading="lazy"><span aria-hidden="true"></span></figure>
-      <p class="upprice__why upprice__why--sm">רק בגלל שנכנסת ל-<bdi class="lat">DROP 21</bdi></p>
-      <span class="todo todo--sm">[להשלים: המחיר לרוכשי <bdi class="lat">DROP 21</bdi>]</span>
-      <form class="applyform upform" novalidate>
-        <label for="nm">שם</label>
-        <input type="text" id="nm" name="name" required autocomplete="name">
-        <label for="em">מייל</label>
-        <input type="email" id="em" name="email" required autocomplete="email" inputmode="email" placeholder="you@email.com">
-        <label for="ph">טלפון</label>
-        <input type="tel" id="ph" name="phone" required autocomplete="tel" inputmode="tel" placeholder="050">
-        <button class="btn btn--pulse" type="submit">כן, אני רוצה להפוך לאומן</button>
-        <p class="thanks" role="status"></p>
-      </form>
-      <a class="nothx" href="/thanks">לא תודה, טראק אחד מספיק לי</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec verso bg-dots" id="s-verso">
-  <div class="wrap">
-    <h2 class="reveal">אחד התלמידים שליוויתי הוא יהלי ורסו.</h2>
-    <div class="tl">
-      <div class="tl__node reveal">
-        <span class="tl__dot"></span>
-        <div class="tl__card">
-          <figure class="tl__photo"><img src="/assets/a/verso-11.webp" alt="יהלי ורסו" width="480" height="640" loading="lazy"></figure>
-          <p>שהתחיל מאפס ולמד אצלי הפקה<br><b>במשך 4 חודשים.</b></p>
-        </div>
-      </div>
-      <div class="tl__node reveal">
-        <span class="tl__dot"></span>
-        <div class="tl__card">
-          <p>שנה מהרגע שהוא סיים אצלי הוא יצא עם הטראק<br><b class="lat">I BELONG TO YOU</b> שהגיע למאות אלפי צפיות.</p>
-          <div class="tl__pair" data-bleed>
-            <figure><img src="/assets/a/verso-08.webp" alt="" width="480" height="640" loading="lazy"></figure>
-            <figure><img src="/assets/a/verso-13.webp" alt="" width="480" height="640" loading="lazy"></figure>
-          </div>
-        </div>
-      </div>
-      <div class="tl__node reveal">
-        <span class="tl__dot"></span>
-        <div class="tl__card">
-          <p>אחרי שזה קרה יהלי קיבל הצעה מאחת<br>חברות התקליטים הכי גדולות בעולם <b class="lat gt-a1">MACABI HOUSE</b><br>והם החתימו את הטראק שלו.</p>
-          <div class="signed">
-            <img class="signed__logo" src="/assets/logos/maccabi-m.webp" alt="Maccabi House" width="190" height="240" loading="lazy">
-            <img class="signed__cover" src="/assets/a/verso-06.webp" alt="" width="640" height="640" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="reels reels--4 reveal"><div class="reels__track"><figure class="reel"><video muted playsinline preload="none" poster="/assets/v/reel-DVtUtawDI_o.webp" data-src="/assets/v/reel-DVtUtawDI_o.mp4" data-snd="/assets/v/snd/reel-DVtUtawDI_o.mp4" width="360" height="640" tabindex="-1"></video><span class="reel__views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>14.4K</span></figure><figure class="reel"><video muted playsinline preload="none" poster="/assets/v/reel-Dak_HTKMR1z.webp" data-src="/assets/v/reel-Dak_HTKMR1z.mp4" data-snd="/assets/v/snd/reel-Dak_HTKMR1z.mp4" width="360" height="640" tabindex="-1"></video><span class="reel__views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>53.3K</span></figure><figure class="reel"><video muted playsinline preload="none" poster="/assets/v/reel-DadKfLPsY0L.webp" data-src="/assets/v/reel-DadKfLPsY0L.mp4" data-snd="/assets/v/snd/reel-DadKfLPsY0L.mp4" width="360" height="640" tabindex="-1"></video><span class="reel__views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>64.5K</span></figure><figure class="reel"><video muted playsinline preload="none" poster="/assets/v/reel-DRzV2twjARv.webp" data-src="/assets/v/reel-DRzV2twjARv.mp4" data-snd="/assets/v/snd/reel-DRzV2twjARv.mp4" width="360" height="640" tabindex="-1"></video><span class="reel__views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>12.3K</span></figure></div><div class="reels__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-  </div>
-</section>
-
-<!-- ============ 8 · QUESTIONS ============ -->
-<section class="sec sec--plum faq bg-streaks" id="s-faq">
-  <div class="wrap">
-    <h2 class="reveal center">שאלות שעולות עכשיו</h2>
-    <div class="qa">
-      <div class="qa__item reveal"><h3>רק התחלתי <bdi class="lat">DROP 21</bdi>. זה לא מוקדם מדי?</h3><p>את ההכשרה הקבוצתית אני בדרך כלל מעביר לאנשים שמפיקים מאפס. אם אתה מנגן והחלום שלך הוא להפיק טראק, זה בדיוק מה שאני עושה: מלמד לבנות טראק מקצה לקצה. ובשיחה הקצרה נבין ביחד אם זה מתאים לך.</p></div>
-      <div class="qa__item reveal" data-d="1"><h3>מה ההבדל בין <bdi class="lat">DROP 21</bdi> למדיג׳יי לאומן?</h3><p><bdi class="lat">DROP 21</bdi> היא תכנית דיגיטלית מהבית: 20 שיעורים ו-10 משימות קטנות, עד הטראק הראשון שלך. מדיג׳יי לאומן הוא ליווי קבוצתי איתי: 12 מפגשים ב-<bdi class="lat">LIVE</bdi>, עם עד 6 משתתפים.</p></div>
-      <div class="qa__item reveal" data-d="2"><h3>למה צריך ראיון?</h3><p>בגלל שלתכנית יש רק 6 מקומות, אני מדבר עם כל אחד שרוצה להתקבל. בשיחה אני שואל כמה שאלות ומספר לך על כל המעטפת.</p></div>
-    </div>
-    <div class="upend reveal">
-      <h2>עדיין יש לך שאלות?</h2>
-      <p>תכתוב לי בוואטסאפ, ואני חוזר אליך.</p>
-      <div class="calm calm--wa"><a href="https://wa.me/972503344778" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="waC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#61fd7d"/><stop offset="1" stop-color="#25cf43"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="url(#waC)"/><path transform="translate(6.2 6.2) scale(.817)" fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>0503344778</a></div>
-      <p class="upend__sig">שלך, אסף</p>
+      <a class="btn btn--pulse" id="toQuiz" href="/apply?ref=drop21-upsell">לבדיקת התאמה לתכנית</a>
     </div>
   </div>
 </section>
@@ -219,6 +120,7 @@ fbq('track','PageView');
 
 <script src="/lp.js"></script>
 <script src="/asaf.js"></script>
+<script src="/artist/artist.js"></script>
 <script src="/upgrade/upgrade.js"></script>
 </body>
 </html>

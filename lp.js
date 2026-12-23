@@ -150,6 +150,8 @@
       f.classList.add("sent"); if(window.fbq) fbq("track","InitiateCheckout",{value:297,currency:"ILS"});
       var v=function(n){ return f.querySelector("[name="+n+"]").value.trim(); }; /* f.name would be the form's own name, not the field */
       var q="?ExtCInvoiceTo="+encodeURIComponent(v("name"))+"&ExtCUserEmail="+encodeURIComponent(v("email"))+"&ExtMobilPhone="+encodeURIComponent(v("phone").replace(/[^\d+]/g,""));
+      /* the upsell after payment (/upgrade) sends the buyer to the questionnaire with these, so nobody types them twice */
+      try{ localStorage.setItem("spacho_buyer",JSON.stringify({name:v("name"),email:v("email"),phone:v("phone"),at:Date.now()})); }catch(err){}
       setTimeout(function(){ location.href=PAY+q; },400); });
   });
 
